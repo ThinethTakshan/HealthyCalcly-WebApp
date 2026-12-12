@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HealthyCalcly - Free Health &amp; Fitness Calculators</title>
+<meta name="description" content="Free, simple, private health and fitness calculators: BMI, BMR, calories, body fat, macros and more.">
+<meta name="theme-color" content="#4f9d78">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HealthyCalcly">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f9d78'/%3E%3Cpath d='M16 24s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 24 13c0 6-8 11-8 11z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--green:#4f9d78;--green-dark:#3d7f61;--green-light:#eaf5ef;--ink:#16261f;--ink-soft:#4b5a53;--border:#dfe8e2;--white:#fff;--radius:14px;--shadow:0 10px 30px rgba(20,40,30,.08);--font:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.site-header{border-bottom:1px solid var(--border);background:var(--white)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.logo .a{color:var(--green)}
+.nav{display:flex;gap:36px}
+.nav a{font-weight:600;opacity:.85}
+.nav a:hover,.nav a.active{color:var(--green-dark);opacity:1}
+.hero{background:linear-gradient(135deg,var(--green-light),#fff 70%);padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .9fr;gap:48px;align-items:center}
+.eyebrow{color:var(--green-dark);font-weight:700;letter-spacing:.08em;font-size:.85rem;margin:0 0 14px;text-transform:uppercase}
+.hero h1{font-size:3.2rem;line-height:1.08;margin:0 0 22px;letter-spacing:-.02em}
+.lead{font-size:1.15rem;color:var(--ink-soft);max-width:46ch;margin:0 0 32px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:15px 28px;border-radius:10px;border:none;cursor:pointer;font-size:1rem;font-family:var(--font)}
+.btn:hover{background:var(--green-dark)}
+.btn-block{width:100%;text-align:center}
+.hero-card{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:40px}
+.icon-circle{width:56px;height:56px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--green);margin-bottom:22px}
+.hero-card h3{margin:0 0 12px;font-size:1.3rem}
+.hero-card p{margin:0;color:var(--ink-soft)}
+.section{padding:64px 0}
+.section h2{font-size:2rem;margin:0 0 32px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:box-shadow .15s,transform .15s;background:#fff;display:block}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.search-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.search-row h2{margin:0}
+.search{width:100%;max-width:320px;padding:13px 16px;border:1px solid var(--border);border-radius:10px;font-size:.95rem;font-family:var(--font)}
+.narrow{max-width:760px}
+.crumb{font-size:.9rem;color:var(--ink-soft);margin-bottom:18px}
+.crumb a{color:var(--green-dark)}
+.title{font-size:2.1rem;margin:0 0 10px;letter-spacing:-.01em}
+.desc{color:var(--ink-soft);margin:0 0 32px;max-width:60ch}
+.box{border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.toggle{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px}
+.toggle button{border:none;background:#fff;padding:10px 22px;font-weight:600;cursor:pointer;font-family:var(--font);color:var(--ink-soft)}
+.toggle button.active{background:var(--green);color:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.92rem}
+.sub{display:flex;gap:10px}
+.field input,.field select{padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:1rem;font-family:var(--font);width:100%;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.search:focus{outline:2px solid var(--green);outline-offset:1px}
+.hint{font-size:.82rem;color:var(--ink-soft)}
+.result{margin-top:26px;padding:24px;border-radius:12px;background:var(--green-light);display:none}
+.result.show{display:block}
+.result.err{background:#fdecea;color:#8a2c20;font-weight:600}
+.big{font-size:2.2rem;font-weight:800;color:var(--green-dark);margin:0 0 4px}
+.rlabel{font-weight:600;margin:0 0 14px}
+.result table{width:100%;border-collapse:collapse;margin-top:8px}
+.result td{padding:7px 0;font-size:.95rem;border-top:1px solid rgba(0,0,0,.06)}
+.result td:last-child{text-align:right;font-weight:700}
+.note{font-size:.85rem;color:var(--ink-soft);margin:14px 0 0}
+.scale{display:flex;margin-top:14px;border-radius:8px;overflow:hidden;font-size:.78rem;font-weight:700;color:#fff;text-align:center}
+.scale span{padding:8px 4px;flex:1;opacity:.4}
+.scale span.on{opacity:1}
+.s1{background:#6fa8dc}.s2{background:var(--green)}.s3{background:#e8a13a}.s4{background:#d9634f}
+.prose h2{margin:36px 0 8px;font-size:1.4rem}
+.prose p{color:var(--ink-soft)}
+.cform{display:flex;flex-direction:column;gap:16px;max-width:520px}
+.cform input,.cform textarea{padding:13px 16px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:1rem}
+.cform textarea{min-height:140px;resize:vertical}
+.site-footer{border-top:1px solid var(--border);padding:36px 0;margin-top:40px}
+.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.site-footer p{margin:0;color:var(--ink-soft);font-size:.9rem}
+.flinks{display:flex;gap:22px;font-size:.9rem;color:var(--ink-soft)}
+.tabbar{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .nav,.site-footer{display:none}
+ .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0)}
+ .site-header .wrap{height:60px}
+ .wrap{padding:0 20px}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0))}
+ .hero{padding:40px 0 48px}.hero h1{font-size:2.2rem}
+ .section{padding:36px 0}
+ .box{padding:22px}.grid{grid-template-columns:1fr}.fg{grid-template-columns:1fr}
+ .field input,.field select{font-size:16px}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0)}
+ .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:.72rem;font-weight:600;color:var(--ink-soft)}
+ .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .tabbar a.active{color:var(--green-dark)}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="#/" class="logo"><span class="a">Healthy</span>Calcly</a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-r="home">Home</a>
+      <a href="#/calculators" data-r="calculators">Calculators</a>
+      <a href="#/about" data-r="about">About</a>
+      <a href="#/contact" data-r="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 HealthyCalcly. All calculators are estimates, not medical advice.</p>
+    <div class="flinks"><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/calculators">All Calculators</a></div>
+  </div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="App navigation">
+  <a href="#/" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a href="#/calculators" data-r="calculators"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>Calculators</span></a>
+  <a href="#/about" data-r="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></a>
+  <a href="#/contact" data-r="contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
+</nav>
+
+<script>
+(function () {
+  // ====== Settings you can edit ======
+  var CONTACT_EMAIL = 'your-email@example.com'; // Contact form opens the visitor's mail app addressed to this
+
+  // ====== Helpers ======
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (id) { var e = $(id); return e ? parseFloat(e.value) : NaN; };
+  var fmt = function (n, d) { return Number(n).toFixed(d || 0); };
+  var U = 'metric';
+
+  function need() {
+    for (var i = 0; i < arguments.length; i++) {
+      if (!isFinite(arguments[i]) || arguments[i] <= 0) throw 'Please fill in all fields with valid numbers.';
+    }
+  }
+  function getH() {
+    if (U === 'metric') return num('hcm');
+    var t = (num('hft') || 0) * 30.48 + (num('hin') || 0) * 2.54;
+    return t > 0 ? t : NaN;
+  }
+  function getW() { return U === 'metric' ? num('wkg') : num('wlb') * 0.45359237; }
+  function wUnit(kg) { return U === 'metric' ? fmt(kg, 1) + ' kg' : fmt(kg * 2.20462, 1) + ' lb'; }
+  function big(v, l) { return '<p class="big">' + v + '</p><p class="rlabel">' + l + '</p>'; }
+  function table(rows) {
+    return '<table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
+  }
+  function note(t) { return '<p class="note">' + t + '</p>'; }
+  function clock(sec) {
+    sec = Math.round(sec);
+    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+  }
+  function parseClock(str) {
+    var p = String(str || '').split(':').map(Number);
+    if (!p.length || p.some(isNaN)) return NaN;
+    if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
+    if (p.length === 2) return p[0] * 60 + p[1];
+    return NaN;
+  }
+
+  // ====== Reusable form pieces ======
+  var F = {
+    gender: '<div class="field"><label for="gender">Gender</label><select id="gender"><option value="male">Male</option><option value="female">Female</option></select></div>',
+    age: '<div class="field"><label for="age">Age (years)</label><input id="age" type="number" inputmode="decimal" placeholder="30"></div>',
+    height: '<div class="field u-m"><label for="hcm">Height (cm)</label><input id="hcm" type="number" inputmode="decimal" placeholder="170"></div>' +
+            '<div class="field u-i" hidden><label>Height</label><div class="sub"><input id="hft" type="number" inputmode="decimal" placeholder="ft"><input id="hin" type="number" inputmode="decimal" placeholder="in"></div></div>',
+    weight: '<div class="field u-m"><label for="wkg">Weight (kg)</label><input id="wkg" type="number" inputmode="decimal" placeholder="65"></div>' +
+            '<div class="field u-i" hidden><label for="wlb">Weight (lb)</label><input id="wlb" type="number" inputmode="decimal" placeholder="145"></div>',
+    activity: '<div class="field full"><label for="act">Activity level</label><select id="act">' +
+      '<option value="1.2">Sedentary (little/no exercise)</option><option value="1.375">Light exercise (1-3 days/week)</option>' +
+      '<option value="1.55" selected>Moderate exercise (3-5 days/week)</option><option value="1.725">Heavy exercise (6-7 days/week)</option>' +
+      '<option value="1.9">Athlete (2x/day training)</option></select></div>'
+  };
+  function grid(inner) { return '<div class="fg">' + inner + '</div>'; }
+  function bmrOf(g, a, h, w) { return 10 * w + 6.25 * h - 5 * a + (g === 'male' ? 5 : -161); }
+
+  // ====== Calculators ======
+  var CALCS = [
+    { slug: 'bmi-calculator', name: 'BMI Calculator', desc: 'Check your Body Mass Index.', units: true,
+      long: 'Body Mass Index (BMI) is a simple screening measure that uses your height and weight to estimate whether you are in a healthy weight range.',
+      form: function () { return grid(F.height + F.weight); },
+      calc: function () {
+        var h = getH(), w = getW(); need(h, w);
+        var m = h / 100, bmi = w / (m * m);
+        var i = bmi < 18.5 ? 0 : bmi < 25 ? 1 : bmi < 30 ? 2 : 3;
+        var cat = ['Underweight', 'Normal weight', 'Overweight', 'Obese'][i];
+        var sc = '<div class="scale">' + ['Underweight', 'Normal', 'Overweight', 'Obese'].map(function (t, k) {
+          return '<span class="s' + (k + 1) + (k === i ? ' on' : '') + '">' + t + '</span>';
+        }).join('') + '</div>';
+        return big(fmt(bmi, 1), cat) + sc +
+          table([['Healthy weight range for your height (BMI 18.5-25)', wUnit(18.5 * m * m).replace(/ (kg|lb)$/, '') + ' - ' + wUnit(25 * m * m)]]) +
+          note('BMI is a screening tool and does not account for muscle mass or body composition. Talk to a healthcare provider for a full assessment.');
+      } },
+
+    { slug: 'bmr-calculator', name: 'BMR Calculator', desc: 'Estimate your basal metabolic rate.', units: true,
+      long: 'Your Basal Metabolic Rate (BMR) is the number of calories your body needs at complete rest to maintain basic functions.',
+      form: function () { return grid(F.gender + F.age + F.height + F.weight); },
+      calc: function () {
+        var a = num('age'), h = getH(), w = getW(); need(a, h, w);
+        var b = bmrOf($('gender').value, a, h, w);
+        return big(fmt(b) + ' kcal', 'Calories/day at complete rest') + table([
+          ['Sedentary', fmt(b * 1.2) + ' kcal'], ['Light exercise (1-3 days/week)', fmt(b * 1.375) + ' kcal'],
+          ['Moderate exercise (3-5 days/week)', fmt(b * 1.55) + ' kcal'], ['Heavy exercise (6-7 days/week)', fmt(b * 1.725) + ' kcal'],
+          ['Athlete (2x/day training)', fmt(b * 1.9) + ' kcal']]) + note('Calculated with the Mifflin-St Jeor equation. Actual metabolism varies by individual.');
+      } },
+
+    { slug: 'calorie-calculator', name: 'Calorie Calculator', desc: 'Estimate daily calorie needs.', units: true,
+      long: 'Estimate how many calories you need each day to maintain, lose, or gain weight, based on your activity level.',
+      form: function () { return grid(F.gender + F.age + F.height + F.weight + F.activity); },
+      calc: function () {
+        var a = num('age'), h = getH(), w = getW(); need(a, h, w);
+        var m = bmrOf($('gender').value, a, h, w) * parseFloat($('act').value);
+        return big(fmt(m) + ' kcal', 'Calories/day to maintain your weight') + table([
+          ['Mild weight loss (~0.25 kg/week)', fmt(m - 275) + ' kcal'], ['Weight loss (~0.5 kg/week)', fmt(m - 550) + ' kcal'],
+          ['Mild weight gain (~0.25 kg/week)', fmt(m + 275) + ' kcal'], ['Weight gain (~0.5 kg/week)', fmt(m + 550) + ' kcal']]) +
+          note('Estimate based on the Mifflin-St Jeor equation. Avoid eating very low calorie amounts without medical supervision.');
+      } },
+
+    { slug: 'body-fat-calculator', name: 'Body Fat Calculator', desc: 'Estimate body fat percentage.', units: true,
+      long: 'Estimate your body fat percentage using the U.S. Navy circumference method.',
+      form: function () {
+        var f = function (id, l) { return '<div class="field"><label for="' + id + '">' + l + ' (<span class="ul-len">' + (U === 'metric' ? 'cm' : 'in') + '</span>)</label><input id="' + id + '" type="number" inputmode="decimal"></div>'; };
+        return grid(F.gender + f('bh', 'Height') + f('bn', 'Neck') + f('bw', 'Waist') + '<div class="field" id="hipf" hidden><label for="bhip">Hip (<span class="ul-len">' + (U === 'metric' ? 'cm' : 'in') + '</span>)</label><input id="bhip" type="number" inputmode="decimal"></div>');
+      },
+      init: function () { $('gender').addEventListener('change', function () { $('hipf').hidden = this.value !== 'female'; }); },
+      calc: function () {
+        var k = U === 'metric' ? 1 : 2.54, g = $('gender').value;
+        var h = num('bh') * k, n = num('bn') * k, w = num('bw') * k, hp = (num('bhip') || 0) * k;
+        need(h, n, w); if (g === 'female') need(hp);
+        var bf = g === 'male'
+          ? 495 / (1.0324 - 0.19077 * Math.log10(w - n) + 0.15456 * Math.log10(h)) - 450
+          : 495 / (1.29579 - 0.35004 * Math.log10(w + hp - n) + 0.221 * Math.log10(h)) - 450;
+        if (!isFinite(bf) || bf <= 0) throw 'Please check your measurements - the result is out of range.';
+        var c = g === 'male' ? (bf < 6 ? 'Essential fat' : bf < 14 ? 'Athletes' : bf < 18 ? 'Fitness' : bf < 25 ? 'Acceptable' : 'Obese')
+                             : (bf < 14 ? 'Essential fat' : bf < 21 ? 'Athletes' : bf < 25 ? 'Fitness' : bf < 32 ? 'Acceptable' : 'Obese');
+        return big(fmt(bf, 1) + '%', 'Category: ' + c) + note('Based on the U.S. Navy method. Accuracy depends on careful, consistent measurements.');
+      } },
+
+    { slug: 'ideal-weight-calculator', name: 'Ideal Weight Calculator', desc: 'Explore healthy weight ranges.', units: true,
+      long: 'Get estimated ideal weights using several common formulas, plus the healthy range for BMI 18.5-25.',
+      form: function () { return grid(F.gender + F.height); },
+      calc: function () {
+        var h = getH(); need(h);
+        var x = Math.max(0, h / 2.54 - 60), m = $('gender').value === 'male', hm = h / 100;
+        var d = m ? 50 + 2.3 * x : 45.5 + 2.3 * x;
+        return big(wUnit(d), 'Ideal weight (Devine formula)') + table([
+          ['Robinson', wUnit(m ? 52 + 1.9 * x : 49 + 1.7 * x)], ['Miller', wUnit(m ? 56.2 + 1.41 * x : 53.1 + 1.36 * x)],
+          ['Hamwi', wUnit(m ? 48 + 2.7 * x : 45.5 + 2.2 * x)],
+          ['Healthy BMI range (18.5-25)', wUnit(18.5 * hm * hm).replace(/ (kg|lb)$/, '') + ' - ' + wUnit(25 * hm * hm)]]) +
+          note('General estimates only. Healthy weight varies with muscle mass, frame size and body composition.');
+      } },
+
+    { slug: 'macro-calculator', name: 'Macro Calculator', desc: 'Estimate protein, carbs and fat.', units: false,
+      long: 'Estimate daily protein, carbohydrate and fat targets in grams from your calorie needs and a chosen macro split.',
+      form: function () {
+        return grid('<div class="field"><label for="cal">Daily calories</label><input id="cal" type="number" inputmode="decimal" placeholder="2000"><span class="hint">Use the Calorie Calculator if unsure.</span></div>' +
+          '<div class="field"><label for="plan">Macro split</label><select id="plan"><option value="40,30,30">Balanced (40C / 30P / 30F)</option><option value="25,35,40">Lower carb (25C / 35P / 40F)</option><option value="35,40,25">Higher protein (35C / 40P / 25F)</option><option value="55,30,15">Lower fat (55C / 30P / 15F)</option></select></div>');
+      },
+      calc: function () {
+        var c = num('cal'); need(c);
+        var p = $('plan').value.split(',').map(Number);
+        return '<p class="rlabel">Daily targets</p>' + table([
+          ['Protein', fmt(c * p[1] / 100 / 4) + ' g'], ['Carbohydrates', fmt(c * p[0] / 100 / 4) + ' g'], ['Fat', fmt(c * p[2] / 100 / 9) + ' g']]) +
+          note('Protein and carbs = 4 kcal/g, fat = 9 kcal/g.');
+      } },
+
+    { slug: 'water-intake-calculator', name: 'Water Intake Calculator', desc: 'Get a general daily hydration estimate.', units: true,
+      long: 'A general daily hydration estimate based on your body weight and how much you exercise.',
+      form: function () { return grid(F.weight + '<div class="field"><label for="ex">Exercise (minutes/day)</label><input id="ex" type="number" inputmode="decimal" placeholder="30"></div>'); },
+      calc: function () {
+        var w = getW(); need(w);
+        var ml = w * 35 + (num('ex') || 0) / 30 * 350;
+        return big(fmt(ml / 1000, 1) + ' L / day', 'Suggested daily water intake') + table([
+          ['In cups (250 ml)', fmt(ml / 250, 1)], ['In fluid ounces', fmt(ml / 29.5735)]]) +
+          note('Roughly 35 ml per kg of body weight plus ~350 ml per 30 minutes of exercise. Needs vary with climate and health.');
+      } },
+
+    { slug: 'age-calculator', name: 'Age Calculator', desc: 'Calculate age from a birth date.', units: false,
+      long: 'Calculate exact age in years, months and days between a birth date and any other date.',
+      form: function () {
+        return grid('<div class="field"><label for="dob">Date of birth</label><input id="dob" type="date"></div>' +
+          '<div class="field"><label for="at">Age at date</label><input id="at" type="date"><span class="hint">Leave blank for today.</span></div>');
+      },
+      calc: function () {
+        if (!$('dob').value) throw 'Please enter a date of birth.';
+        var b = new Date($('dob').value + 'T00:00:00'), t = $('at').value ? new Date($('at').value + 'T00:00:00') : new Date();
+        if (b > t) throw 'Birth date must be before the "age at" date.';
+        var y = t.getFullYear() - b.getFullYear(), mo = t.getMonth() - b.getMonth(), d = t.getDate() - b.getDate();
+        if (d < 0) { mo--; d += new Date(t.getFullYear(), t.getMonth(), 0).getDate(); }
+        if (mo < 0) { y--; mo += 12; }
+        var days = Math.floor((t - b) / 864e5);
+        return big(y + 'y ' + mo + 'm ' + d + 'd', 'Your age') + table([
+          ['Total months', (y * 12 + mo).toLocaleString()], ['Total weeks', Math.floor(days / 7).toLocaleString()], ['Total days', days.toLocaleString()]]);
+      } },
+
+    { slug: 'due-date-calculator', name: 'Due Date Calculator', desc: 'Estimate a pregnancy due date.', units: false,
+      long: 'Estimate a pregnancy due date from the first day of the last menstrual period, or from the conception date.',
+      form: function () {
+        return grid('<div class="field"><label for="dm">Method</label><select id="dm"><option value="lmp">First day of last period</option><option value="con">Conception date</option></select></div>' +
+          '<div class="field"><label for="dd">Date</label><input id="dd" type="date"></div>');
+      },
+      calc: function () {
+        if (!$('dd').value) throw 'Please choose a date.';
+        var lmp = $('dm').value === 'lmp', r = new Date($('dd').value + 'T00:00:00');
+        var due = new Date(r); due.setDate(due.getDate() + (lmp ? 280 : 266));
+        var start = lmp ? r : new Date(r.getTime() - 14 * 864e5);
+        var days = Math.floor((new Date() - start) / 864e5), wk = Math.floor(days / 7);
+        var ok = days >= 0 && days <= 300;
+        return big(due.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }), 'Estimated due date') + table([
+          ['Current week of pregnancy', ok ? 'Week ' + wk : 'N/A'],
+          ['Trimester', ok ? (wk < 13 ? '1st' : wk < 27 ? '2nd' : '3rd') + ' trimester' : 'N/A']]) +
+          note('Only about 5% of babies arrive on their exact due date. Your healthcare provider can give a more accurate estimate.');
+      } },
+
+    { slug: 'target-heart-rate-calculator', name: 'Target Heart Rate', desc: 'Estimate training heart-rate zones.', units: false,
+      long: 'Estimate training heart-rate zones from your age. Add a resting heart rate to use the Karvonen method.',
+      form: function () {
+        return grid(F.age + '<div class="field"><label for="rhr">Resting heart rate (bpm)</label><input id="rhr" type="number" inputmode="decimal" placeholder="Optional"></div>');
+      },
+      calc: function () {
+        var a = num('age'); need(a);
+        var mx = 220 - a, r = num('rhr'), k = r > 0;
+        var z = function (lo, hi) {
+          return (k ? fmt((mx - r) * lo + r) + '-' + fmt((mx - r) * hi + r) : fmt(mx * lo) + '-' + fmt(mx * hi)) + ' bpm';
+        };
+        return big(fmt(mx) + ' bpm', 'Estimated maximum heart rate') + table([
+          ['Warm up (50-60%)', z(.5, .6)], ['Fat burn (60-70%)', z(.6, .7)], ['Cardio (70-80%)', z(.7, .8)], ['Peak (80-90%)', z(.8, .9)]]) +
+          note(k ? 'Karvonen method (uses your resting heart rate).' : 'Simple method: percentages of 220 minus age.');
+      } },
+
+    { slug: 'sleep-calculator', name: 'Sleep Calculator', desc: 'Explore suggested sleep and wake times.', units: false,
+      long: 'Sleep happens in cycles of about 90 minutes. Waking at the end of a cycle can help you feel more rested.',
+      form: function () {
+        return grid('<div class="field"><label for="sm">I want to...</label><select id="sm"><option value="wake">Wake up at</option><option value="bed">Go to bed at</option></select></div>' +
+          '<div class="field"><label for="st">Time</label><input id="st" type="time"></div>');
+      },
+      calc: function () {
+        var v = $('st').value; if (!v) throw 'Please choose a time.';
+        var p = v.split(':'), base = new Date(); base.setHours(+p[0], +p[1], 0, 0);
+        var wake = $('sm').value === 'wake';
+        var rows = [6, 5, 4, 3].map(function (c) {
+          var t = new Date(base); t.setMinutes(t.getMinutes() + (wake ? -1 : 1) * (c * 90 + 14));
+          return [c + ' cycles (~' + (c * 1.5).toFixed(1) + ' hrs sleep)', t.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })];
+        });
+        return '<p class="rlabel">' + (wake ? 'Suggested bedtimes' : 'Suggested wake-up times') + ' (falling asleep takes ~14 min)</p>' + table(rows) +
+          note('Most adults benefit from 5-6 full cycles (7.5-9 hours).');
+      } },
+
+    { slug: 'running-pace-calculator', name: 'Running Pace Calculator', desc: 'Calculate pace, time and distance.', units: false,
+      long: 'Choose what you want to find, then fill in the other two fields.',
+      form: function () {
+        return grid('<div class="field full"><label for="rm">Find</label><select id="rm"><option value="pace">Pace</option><option value="time">Total time</option><option value="dist">Distance</option></select></div>' +
+          '<div class="field" id="rd"><label for="dist">Distance</label><div class="sub"><input id="dist" type="number" inputmode="decimal" placeholder="5"><select id="du"><option value="km">km</option><option value="mi">mi</option></select></div></div>' +
+          '<div class="field" id="rt"><label for="tm">Time (hh:mm:ss)</label><input id="tm" type="text" placeholder="00:25:00"></div>' +
+          '<div class="field" id="rp" hidden><label for="pc">Pace (mm:ss per km/mi)</label><input id="pc" type="text" placeholder="5:00"></div>');
+      },
+      init: function () {
+        var sync = function () { var m = $('rm').value; $('rd').hidden = m === 'dist'; $('rt').hidden = m === 'time'; $('rp').hidden = m === 'pace'; };
+        $('rm').addEventListener('change', sync); sync();
+      },
+      calc: function () {
+        var m = $('rm').value, d = num('dist'), u = $('du').value, t = parseClock($('tm').value), p = parseClock($('pc').value);
+        if (m === 'pace') { need(d, t); return big(clock(t / d) + ' / ' + u, 'Your pace'); }
+        if (m === 'time') { need(d, p); return big(clock(p * d), 'Total time for ' + d + ' ' + u); }
+        need(t, p); return big(fmt(t / p, 2) + ' ' + u, 'Distance covered');
+      } }
+  ];
+
+  // ====== Pages ======
+  var app = $('app');
+  function cardHTML(list) {
+    return list.map(function (c) { return '<a class="card" href="#/calc/' + c.slug + '"><h3>' + c.name + '</h3><p>' + c.desc + '</p></a>'; }).join('');
+  }
+
+  function pageHome() {
+    return '<section class="hero"><div class="wrap"><div><p class="eyebrow">Free &bull; Simple &bull; Private</p>' +
+      '<h1>Health &amp; Fitness Calculators Made Simple</h1><p class="lead">Calculate BMI, BMR, daily calories, body fat, ideal weight, macros and more in seconds.</p>' +
+      '<a href="#/calculators" class="btn">Explore Calculators</a></div>' +
+      '<div class="hero-card"><div class="icon-circle">&#9829;</div><h3>Your health numbers, explained.</h3><p>Easy-to-use tools designed for everyday health and fitness planning.</p></div></div></section>' +
+      '<section class="section"><div class="wrap"><p class="eyebrow">Popular tools</p><h2>Health Calculators</h2><div class="grid">' + cardHTML(CALCS.slice(0, 8)) + '</div></div></section>';
+  }
+  function pageList() {
+    return '<section class="section"><div class="wrap"><p class="eyebrow">Popular tools</p><div class="search-row"><h2>Health Calculators</h2>' +
+      '<input class="search" id="q" type="search" placeholder="Search calculators..."></div><div class="grid" id="list">' + cardHTML(CALCS) + '</div></div></section>';
+  }
+  function pageAbout() {
+    return '<section class="section"><div class="wrap narrow prose"><p class="eyebrow">About us</p><h1 class="title">About HealthyCalcly</h1>' +
+      '<p>HealthyCalcly is a free collection of health and fitness calculators built to make everyday numbers easier to understand. No sign-up, and nothing is sent to a server: every calculation runs in your browser.</p>' +
+      '<h2>Our approach</h2><p>Each calculator uses widely recognised formulas (such as Mifflin-St Jeor for BMR or the standard BMI formula) to give you a quick, private estimate.</p>' +
+      '<h2>Not medical advice</h2><p>Results are estimates for general information only and are not a substitute for professional medical advice, diagnosis or treatment.</p></div></section>';
+  }
+  function pageContact() {
+    return '<section class="section"><div class="wrap narrow"><p class="eyebrow">Get in touch</p><h1 class="title">Contact Us</h1>' +
+      '<p class="desc">Found an issue or have a suggestion for a new calculator? Send us a message.</p>' +
+      '<form class="cform" id="cf"><input id="cn" placeholder="Your name"><textarea id="cm" placeholder="Your message"></textarea>' +
+      '<button class="btn" type="submit" style="align-self:flex-start">Send Message</button></form></div></section>';
+  }
+  function pageCalc(c) {
+    return '<section class="section"><div class="wrap narrow"><p class="crumb"><a href="#/calculators">Calculators</a> / ' + c.name + '</p>' +
+      '<h1 class="title">' + c.name + '</h1><p class="desc">' + c.long + '</p><div class="box" id="box">' +
+      (c.units ? '<div class="toggle" id="ut"><button type="button" data-u="metric" class="active">Metric</button><button type="button" data-u="imperial">Imperial</button></div>' : '') +
+      c.form() + '<button type="button" class="btn btn-block" id="go">Calculate</button><div class="result" id="result" aria-live="polite"></div></div></div></section>';
+  }
+
+  function show(html, err) { var r = $('result'); r.className = 'result show' + (err ? ' err' : ''); r.innerHTML = html; }
+
+  function mountCalc(c) {
+    U = 'metric';
+    if (c.init) c.init();
+    var run = function () {
+      try { show(c.calc()); } catch (e) { show(typeof e === 'string' ? e : 'Something went wrong. Please check your inputs.', true); }
+    };
+    $('go').addEventListener('click', run);
+    $('box').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); run(); } });
+    var ut = $('ut');
+    if (ut) ut.addEventListener('click', function (e) {
+      var u = e.target.getAttribute && e.target.getAttribute('data-u'); if (!u) return;
+      U = u;
+      [].forEach.call(ut.children, function (b) { b.classList.toggle('active', b === e.target); });
+      [].forEach.call(document.querySelectorAll('.u-m'), function (el) { el.hidden = u !== 'metric'; });
+      [].forEach.call(document.querySelectorAll('.u-i'), function (el) { el.hidden = u !== 'imperial'; });
+      [].forEach.call(document.querySelectorAll('.ul-len'), function (el) { el.textContent = u === 'metric' ? 'cm' : 'in'; });
+      $('result').className = 'result';
+    });
+  }
+
+  // ====== Router ======
+  function route() {
+    var h = (location.hash || '#/').replace(/^#\/?/, ''), parts = h.split('/'), page = parts[0] || 'home', title = 'HealthyCalcly - Free Health & Fitness Calculators', active = page;
+    if (page === 'calc') {
+      var c = CALCS.filter(function (x) { return x.slug === parts[1]; })[0];
+      if (!c) { location.hash = '#/calculators'; return; }
+      U = 'metric'; app.innerHTML = pageCalc(c); mountCalc(c); title = c.name + ' - HealthyCalcly'; active = 'calculators';
+    } else if (page === 'calculators') {
+      app.innerHTML = pageList(); title = 'Calculators - HealthyCalcly';
+      $('q').addEventListener('input', function () {
+        var q = this.value.trim().toLowerCase();
+        [].forEach.call($('list').children, function (el) { el.style.display = el.textContent.toLowerCase().indexOf(q) > -1 ? '' : 'none'; });
+      });
+    } else if (page === 'about') { app.innerHTML = pageAbout(); title = 'About - HealthyCalcly'; }
+    else if (page === 'contact') {
+      app.innerHTML = pageContact(); title = 'Contact - HealthyCalcly';
+      $('cf').addEventListener('submit', function (e) {
+        e.preventDefault();
+        location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('HealthyCalcly message from ' + ($('cn').value || 'a visitor')) + '&body=' + encodeURIComponent($('cm').value);
+      });
+    } else { app.innerHTML = pageHome(); active = 'home'; }
+    document.title = title;
+    [].forEach.call(document.querySelectorAll('[data-r]'), function (a) { a.classList.toggle('active', a.getAttribute('data-r') === active); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
